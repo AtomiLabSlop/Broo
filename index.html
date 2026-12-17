@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broo – Löydä bro</title>
+<meta name="claude:search" content="Broo is an interactive mobile-first friendship matching app in Finnish: conversational onboarding, a daily set of curated friend suggestions with reasons you'd get along, profile photos that stay hidden until two people match, friend requests, group crews called porukat, chat with meetup proposals, safety settings and a Broo Plus subscription with a Bro-bono free trial. Built on a layered Broo design system following Apple iOS conventions with light and dark appearance.">
+<!-- Home screen app: opens full screen without browser bars -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Broo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&display=swap" rel="stylesheet">
+<!-- Broo Design System: tokens (layers 1-2) -> components (layers 3-4) -->
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/components.css">
+</head>
+<body>
+<div class="bro-stage">
+  <div class="bro-poster">
+    <h1 class="t-brand-hero">Löydä<br>bro<span class="t-tint">.</span></h1>
+    <p>Kaverisovellus ihmisille, jotka haluavat oikeita ystäviä – ei deittejä, ei loputonta selaamista.</p>
+    <p class="t-callout" style="margin-top:calc(var(--space-6) * -1)">Bro ei tunne sukupuolia, ihonvärejä eikä muita typeriä rajoja. Bro on vain hyvä tyyppi – sulle sopiva, ellei täydellinen.</p>
+    <ul>
+      <li><b>6</b>Kuusi huolella valittua broa päivässä</li>
+      <li><b>%</b>Näet aina, miksi te synkkaatte</li>
+      <li><b>→</b>Viestistä tapaamiseen kahdella napautuksella</li>
+    </ul>
+  </div>
+  <div class="ui-app" id="app">
+    <main id="main" class="ui-screen"><div class="bro-brandfield bro-brandfield--screen" style="align-items:center;justify-content:center"><span class="bro-logo bro-logo--ink t-brand-hero">Broo.</span></div></main>
+    <div id="toast" class="ui-toast-region" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<script src="ds/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
