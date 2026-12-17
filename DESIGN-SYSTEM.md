@@ -121,7 +121,7 @@ appearance     [data-appearance]┘
 
 **Tab bar = iOS 26 geometry (measured from native):** capsule 62 pt high (`--comp-tabbar-h`), 21 pt from the left, right and bottom screen edges (`--comp-tabbar-inset`, over the home-indicator area like native), 4 pt padding (`--comp-tabbar-pad`). The selected tab sits on a glass lens (`.ui-tabbar__lens`) that slides between tabs. Scrolling content down minimises the bar to the selected tab (`.is-min`, like `tabBarMinimizeBehavior .onScrollDown`); scrolling up, reaching the top or tapping it expands it. `index.html` uses `viewport-fit=cover`, and `.ui-app` pads the top with `env(safe-area-inset-top)`.
 
-**What the web can and cannot do:** clear glass (`--material-glass-clear`, `--material-blur-clear`) and an even thin rim (`--material-specular`; a bright top highlight line was tried and removed 17.12. because on the web it reads as a hard gradient line, not as native) get close, but real Liquid Glass refraction (lensing of the content behind) is drawn by iOS itself and is not available to web pages in Safari. A native SwiftUI tab bar gets it automatically.
+**What the web can and cannot do:** clear glass (`--material-glass-clear`, `--material-blur-clear`) and a specular rim (`--material-specular`: bright top edge, faint lower edge, thin inner ring) get close, but real Liquid Glass refraction (lensing of the content behind) is drawn by iOS itself and is not available to web pages in Safari. A native SwiftUI tab bar gets it automatically.
 
 Glass (`--material-glass*`) is used only for floating chrome that sits over content:
 

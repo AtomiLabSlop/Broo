@@ -303,10 +303,12 @@
   --material-stroke:       color-mix(in srgb, var(--b-text) 10%, transparent);
   --material-highlight:    inset 0 1px 0 color-mix(in srgb, var(--p-white) 40%, transparent);
   /* Clear glass for the tab bar and floating buttons (closer to iOS 26 Liquid Glass): more see-through,
-     with an even thin rim like native (no bright top highlight line) */
+     with a specular rim (bright top edge, faint lower edge, thin inner ring) instead of a flat border */
   --material-glass-clear:  light-dark(color-mix(in srgb, var(--b-surface) 58%, transparent), color-mix(in srgb, var(--b-surface) 74%, transparent));
   --material-lens:         color-mix(in srgb, var(--b-text) 9%, transparent);
-  --material-specular:     inset 0 0 0 1px light-dark(color-mix(in srgb, var(--p-white) 30%, transparent), color-mix(in srgb, var(--p-white) 10%, transparent));
+  --material-specular:     inset 0 1px 1px light-dark(color-mix(in srgb, var(--p-white) 85%, transparent), color-mix(in srgb, var(--p-white) 28%, transparent)),
+                           inset 0 -1px 1px light-dark(color-mix(in srgb, var(--p-white) 45%, transparent), color-mix(in srgb, var(--p-white) 10%, transparent)),
+                           inset 0 0 0 1px light-dark(color-mix(in srgb, var(--p-white) 35%, transparent), color-mix(in srgb, var(--p-white) 12%, transparent));
 
   /* Fixed: same in both appearances */
   --color-fixed-light: var(--p-white);
