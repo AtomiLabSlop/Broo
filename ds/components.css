@@ -65,7 +65,7 @@ a{color:var(--color-link)}
 .l-bottom-space{height:var(--space-6)}
 
 /* ---------- App frame + screen ---------- */
-.ui-app{position:relative;width:100%;max-width:var(--layout-max);height:100dvh;background:var(--bg-primary);overflow:hidden;overflow:clip;display:flex;flex-direction:column}
+.ui-app{position:relative;width:100%;max-width:var(--layout-max);height:100dvh;padding-top:env(safe-area-inset-top);background:var(--bg-primary);overflow:hidden;overflow:clip;display:flex;flex-direction:column}
 .ui-screen{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;background:var(--bg-primary)}
 .ui-screen--grouped,.ui-screen--grouped .ui-scroll{background:var(--bg-grouped)}
 .ui-scroll{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -114,7 +114,7 @@ a{color:var(--color-link)}
 
 .ui-icon-btn{width:var(--size-touch);height:var(--size-touch);display:grid;place-items:center;border-radius:var(--radius-full);flex:none;color:var(--text-primary);transition:transform var(--dur-fast) var(--ease-standard)}
 .ui-icon-btn:active,.ui-icon-btn.is-pressed{transform:scale(var(--state-pressed-scale))}
-.ui-icon-btn--glass{background:var(--material-glass);-webkit-backdrop-filter:var(--material-blur);backdrop-filter:var(--material-blur);box-shadow:0 0 0 var(--border-hairline) var(--material-stroke),var(--shadow-2)}
+.ui-icon-btn--glass{background:var(--material-glass);-webkit-backdrop-filter:var(--material-blur);backdrop-filter:var(--material-blur);box-shadow:var(--material-specular),0 0 0 var(--border-hairline) var(--material-stroke),var(--shadow-2)}
 .ui-icon-btn--gray{background:var(--fill-1)}
 .ui-icon-btn--filled{background:var(--color-action);color:var(--color-on-action)}
 .ui-icon-btn--filled:active{background:var(--color-action-pressed)}
@@ -122,9 +122,16 @@ a{color:var(--color-link)}
 .ui-icon-btn[disabled]{background:var(--color-disabled-bg);color:var(--color-disabled-fg)}
 
 /* ---------- Tab bar (Liquid Glass, floating) ---------- */
-.ui-tabbar{position:absolute;left:var(--space-4);right:var(--space-4);bottom:calc(var(--space-4) + env(safe-area-inset-bottom));z-index:var(--z-tabbar);display:grid;grid-template-columns:repeat(var(--tabs,4),1fr);padding:var(--space-2);border-radius:var(--radius-full);background:var(--material-glass);-webkit-backdrop-filter:var(--material-blur);backdrop-filter:var(--material-blur);box-shadow:0 0 0 var(--border-hairline) var(--material-stroke),var(--shadow-3),var(--material-highlight)}
-.ui-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);min-height:var(--size-control-lg);border-radius:var(--radius-full);font-size:var(--type-caption2-size);font-weight:var(--type-headline-weight);letter-spacing:.01em;color:var(--text-primary);transition:background var(--dur-base),color var(--dur-base)}
-.ui-tab[aria-current=page]{color:var(--color-link);background:var(--fill-1)}
+/* iOS 26 geometry: capsule 62 pt high, 21 pt from the left, right and bottom screen edges (over the home-indicator area, like native), 4 pt padding.
+   Minimises to the selected tab while scrolling down (.is-min), like tabBarMinimizeBehavior .onScrollDown. */
+.ui-tabbar{position:absolute;left:var(--comp-tabbar-inset);bottom:var(--comp-tabbar-inset);width:calc(100% - var(--comp-tabbar-inset) * 2);min-height:var(--comp-tabbar-h);z-index:var(--z-tabbar);display:grid;grid-template-columns:repeat(var(--tabs,4),minmax(0,1fr));padding:var(--comp-tabbar-pad);border-radius:var(--radius-full);background:var(--material-glass-clear);-webkit-backdrop-filter:var(--material-blur-clear);backdrop-filter:var(--material-blur-clear);box-shadow:var(--material-specular),0 0 0 var(--border-hairline) var(--material-stroke),var(--shadow-3);transition:width var(--dur-slow) var(--ease-spring)}
+.ui-tabbar__lens{position:absolute;top:var(--comp-tabbar-pad);bottom:var(--comp-tabbar-pad);left:var(--comp-tabbar-pad);width:calc((100% - var(--comp-tabbar-pad) * 2) / var(--tabs,4));border-radius:var(--radius-full);background:var(--material-lens);box-shadow:var(--material-specular);transform:translateX(calc(var(--i,0) * 100%));transition:transform var(--dur-slow) var(--ease-spring);pointer-events:none}
+.ui-tabbar.is-min{width:var(--comp-tabbar-h);grid-template-columns:minmax(0,1fr)}
+.ui-tabbar.is-min .ui-tab:not([aria-current=page]),.ui-tabbar.is-min .ui-tabbar__lens{display:none}
+/* minimised: label stays readable by screen readers, hidden from view */
+.ui-tabbar.is-min .ui-tab>span:not(.ui-badge){position:absolute;width:var(--border-thin);height:var(--border-thin);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ui-tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);min-height:calc(var(--comp-tabbar-h) - var(--comp-tabbar-pad) * 2);border-radius:var(--radius-full);font-size:var(--type-caption2-size);font-weight:var(--type-headline-weight);letter-spacing:.01em;color:var(--text-primary);transition:background var(--dur-base),color var(--dur-base)}
+.ui-tab[aria-current=page]{color:var(--color-link)}
 
 /* ---------- Segmented control ---------- */
 .ui-segmented{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:var(--space-1);border-radius:var(--radius-full);background:var(--fill-1);margin:var(--space-1) var(--layout-margin) var(--space-4)}

@@ -119,6 +119,10 @@ appearance     [data-appearance]┘
 
 ## Liquid Glass
 
+**Tab bar = iOS 26 geometry (measured from native):** capsule 62 pt high (`--comp-tabbar-h`), 21 pt from the left, right and bottom screen edges (`--comp-tabbar-inset`, over the home-indicator area like native), 4 pt padding (`--comp-tabbar-pad`). The selected tab sits on a glass lens (`.ui-tabbar__lens`) that slides between tabs. Scrolling content down minimises the bar to the selected tab (`.is-min`, like `tabBarMinimizeBehavior .onScrollDown`); scrolling up, reaching the top or tapping it expands it. `index.html` uses `viewport-fit=cover`, and `.ui-app` pads the top with `env(safe-area-inset-top)`.
+
+**What the web can and cannot do:** clear glass (`--material-glass-clear`, `--material-blur-clear`) and a specular rim (`--material-specular`) get close, but real Liquid Glass refraction (lensing of the content behind) is drawn by iOS itself and is not available to web pages in Safari. A native SwiftUI tab bar gets it automatically.
+
 Glass (`--material-glass*`) is used only for floating chrome that sits over content:
 
 - the tab bar
@@ -214,7 +218,7 @@ Brand rules that the showcase documents in Finnish:
 
 Commands: `python3 tools/test-app.py --axe node_modules/axe-core/axe.min.js` and `python3 tools/test-showcase.py --axe …` (Playwright Chromium, axe-core 4.14.1, rules tagged WCAG 2.0/2.1/2.2 A and AA).
 
-**App:** 51 states per run (×3 viewports: 320×568, 390×844, 430×932) (onboarding 1–7 incl. birthday and the paced bot bubbles, under-16 block, 16–17 onboarding/Discover/Porukat/Me, legacy account age check, "Kenet haen" narrowed, Brotokolla from the meeting sheet, Discover, profile, match, chat, meeting sheet, connections, requests, groups, group chat, group match, create group, Me, edit, Brotokolla, Plus, Bro-bono, filters, report, alerts, "daily set seen").
+**App:** 52 states per run (×3 viewports: 320×568, 390×844, 430×932) (onboarding 1–7 incl. birthday and the paced bot bubbles, under-16 block, 16–17 onboarding/Discover/Porukat/Me, legacy account age check, "Kenet haen" narrowed, Brotokolla from the meeting sheet, Discover, profile, match, chat, meeting sheet, connections, requests, groups, group chat, group match, create group, Me, edit, Brotokolla, Plus, Bro-bono, filters, report, alerts, "daily set seen").
 
 | Viewport | Appearance | Text | axe violations | Horizontal overflow | Text wider than its box | JS errors |
 | --- | --- | --- | --- | --- | --- | --- |

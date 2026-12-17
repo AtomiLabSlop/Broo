@@ -320,9 +320,11 @@ function vOverlay(){
 const TABS=['disc','conn','plus','me'];
 function tabbar(){
   const n=S.inc.filter(i=>!S.blk.includes(i)).length+Object.values(S.ur).filter(Boolean).length+Object.values(S.gur||{}).filter(Boolean).length;
-  return UI.tabbar({items:[{id:'disc',icon:'discover',label:'Löydä'},{id:'conn',icon:'people',label:'Brot',badge:n},{id:'plus',icon:'spark',label:'Plus'},{id:'me',icon:'person',label:'Minä'}],current:S.v});
+  return UI.tabbar({items:[{id:'disc',icon:'discover',label:'Löydä'},{id:'conn',icon:'people',label:'Brot',badge:n},{id:'plus',icon:'spark',label:'Plus'},{id:'me',icon:'person',label:'Minä'}],current:S.v,minimized:tabMin});
 }
-let opener=null,prevUi=null;
+let opener=null,prevUi=null,tabMin=false,lastTab=null;
+/* tab bar minimises when the user scrolls content down, expands when scrolling up, at the top, or on tap */
+function setTabMin(v){const sc=$('#main .ui-scroll');if(v&&(!sc||sc.scrollTop<40))v=false;if(v===tabMin)return;tabMin=v;$('#main .ui-tabbar')?.classList.toggle('is-min',v)}
 function render(){
   const el=$('#main'),sc=el.querySelector('.ui-scroll'),keep=el.dataset.v===S.v&&sc?sc.scrollTop:0;
   let h;
@@ -334,6 +336,8 @@ function render(){
   const ns=el.querySelector('.ui-scroll');
   if((S.v==='chat'||S.v==='gchat')&&S.me){const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}else if(ns&&keep)ns.scrollTop=keep;
   Theme.checkTextSize();
+  /* slide the selection lens from the previous tab */
+  const lens=el.querySelector('.ui-tabbar__lens');if(lens){const i=+lens.style.getPropertyValue('--i');if(lastTab!=null&&lastTab!==i){lens.style.setProperty('--i',lastTab);lens.getBoundingClientRect();lens.style.setProperty('--i',i)}lastTab=i}
   /* scroll regions must be keyboard-reachable (WCAG 2.1.1); keep selected segment visible at large text */
   el.querySelectorAll('.ui-scroll,.ui-sheet__body').forEach(s=>{if(!s.querySelector('a[href],button,input,textarea,select,[tabindex]'))s.tabIndex=0});
   el.querySelectorAll('.ui-segmented [aria-checked=true]').forEach(b=>{const p=b.parentElement;if(p.scrollWidth>p.clientWidth)p.scrollLeft=b.offsetLeft-(p.clientWidth-b.offsetWidth)/2});
@@ -345,7 +349,7 @@ function render(){
   save();
 }
 let tt;function toast(t){const e=$('#toast');e.innerHTML=UI.toast(t);clearTimeout(tt);tt=setTimeout(()=>e.innerHTML='',2800)}
-const go=v=>{if(TABS.includes(S.v))S.back=S.v;S.v=v;S.ui=null;render()};
+const go=v=>{if(TABS.includes(S.v))S.back=S.v;S.v=v;S.ui=null;tabMin=false;render()};
 
 function minorReset(){S.bros=[];S.inc=[];S.sent=[];S.chats={};S.ur={};S.myg=[];S.gchats={};S.gur={};S.gapp=[]}
 function reqSend(id){
@@ -440,7 +444,7 @@ const A={
 
 /* ---------- events ---------- */
 const selFor=el=>el&&el.dataset&&el.dataset.a?`[data-a="${el.dataset.a}"]${el.dataset.v!=null?`[data-v="${CSS.escape(el.dataset.v)}"]`:''}`:null;
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||!$('#app').contains(el))return;if(!S.ui)opener=selFor(el);A[el.dataset.a]?.(el.dataset.v,el,e)});
+document.addEventListener('click',e=>{if(tabMin&&e.target.closest('#main .ui-tabbar')){setTabMin(false);return}const el=e.target.closest('[data-a]');if(!el||!$('#app').contains(el))return;if(!S.ui)opener=selFor(el);A[el.dataset.a]?.(el.dataset.v,el,e)});
 const readImg=(f,cb)=>{if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)};
 document.addEventListener('input',e=>{const el=e.target,k=el.dataset.i;if(!k)return;
   if(k==='obn'){S.ob.d.n=el.value;$('#obnext').disabled=el.value.trim().length<2}
@@ -470,6 +474,11 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Tab'&&S.ui){const d=$('#main [role=dialog],#main [role=alertdialog]');if(!d)return;const f=[...d.querySelectorAll('button:not([disabled]),input,textarea,a[href],[tabindex="0"]')];if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===d)){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
 });
 
+let touchY=null;
+document.addEventListener('wheel',e=>{if(!S.ui&&e.target.closest&&e.target.closest('#main .ui-scroll')&&e.deltaY)setTabMin(e.deltaY>0)},{passive:true});
+document.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',e=>{if(touchY==null||S.ui||!(e.target.closest&&e.target.closest('#main .ui-scroll')))return;const dy=touchY-e.touches[0].clientY;if(Math.abs(dy)>12){setTabMin(dy>0);touchY=e.touches[0].clientY}},{passive:true});
+document.addEventListener('scroll',e=>{if(tabMin&&e.target.scrollTop<8)setTabMin(false)},true);
 /* ---------- appearance + preview bridge ---------- */
 Theme.init();
 try{if(!localStorage.getItem(Theme.KEY)&&(S.set.theme==='light'||S.set.theme==='dark'))Theme.set(S.set.theme)}catch(e){}

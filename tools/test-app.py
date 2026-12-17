@@ -34,7 +34,7 @@ async () => {
     if((r.right>app.right+1||r.left<app.left-1)&&!clips(el))overflow.push((el.className&&el.className.baseVal===undefined?el.className:el.tagName)+'|'+(el.textContent||'').trim().slice(0,30));
     const s=getComputedStyle(el);
     const ownText=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
-    if(ownText&&!el.closest('.vh,[aria-hidden=true]')&&!/(auto|scroll)/.test(s.overflowX)&&s.textOverflow!=='ellipsis'&&s.display!=='inline'&&el.scrollWidth>el.clientWidth+1)clipped.push(el.className+'|'+el.textContent.trim().slice(0,30));
+    if(ownText&&!el.closest('.vh,[aria-hidden=true]')&&s.clipPath!=='inset(50%)'&&!/(auto|scroll)/.test(s.overflowX)&&s.textOverflow!=='ellipsis'&&s.display!=='inline'&&el.scrollWidth>el.clientWidth+1)clipped.push(el.className+'|'+el.textContent.trim().slice(0,30));
   }
   /* covered text: the topmost element at a text box's corners and centre must be the text itself (or its own subtree) */
   const covered=[];const dlg=document.querySelector('#app [role=dialog],#app [role=alertdialog]');
@@ -77,6 +77,10 @@ def journey(pg, check):
     c('#obnext'); check('07 rekisteröityminen: kuva')
     c('#obnext'); check('08 rekisteröityminen: valmis')
     c('[data-a=obdone]',300); check('09 Löydä: päivän brot')
+    pg.mouse.move(150,300); pg.mouse.wheel(0,700); pg.wait_for_timeout(600)
+    if pg.evaluate("(()=>{const s=document.querySelector('#main .ui-scroll');return s.scrollHeight-s.clientHeight>40})()"):  # only when there is something to scroll
+        assert pg.query_selector('.ui-tabbar.is-min'), 'alavalikko ei pienentynyt vierittäessä'
+    check('09b Löydä: alavalikko vierityksen jälkeen'); pg.mouse.wheel(0,-900); pg.wait_for_timeout(600)
     c('[data-a=nav][data-v=me]'); c('[data-a=confirm][data-v=logout]',300); check('10 hälytys: kirjaudu ulos')
     c('[data-a=reset]',200); c('[data-a=demo]',300)
     c('[data-a=skip]',500)

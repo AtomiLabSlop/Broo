@@ -124,8 +124,10 @@ const UI={
       :title!=null?`<h1 class="ui-navbar__title">${title}</h1>`:'';
     return `<header class="ui-navbar ui-navbar--${variant}">${leading}${t}${trailing}</header>`;
   },
-  tabbar({items,current,action='nav',label='Päävalikko'}){
-    return `<nav class="ui-tabbar" aria-label="${esc(label)}" style="--tabs:${items.length}">${items.map(t=>`<button type="button" class="ui-tab"${act(action,t.id)}${t.id===current?' aria-current="page"':''}>${icon(t.icon,'lg')}<span>${esc(t.label)}</span>${t.badge?`<span class="ui-badge" aria-label="${t.badge} uutta">${t.badge}</span>`:''}</button>`).join('')}</nav>`;
+  /* minimized: only the selected tab shows (scrolling down); the lens marks the selected tab and slides between tabs */
+  tabbar({items,current,action='nav',label='Päävalikko',minimized}){
+    const i=Math.max(0,items.findIndex(t=>t.id===current));
+    return `<nav class="${cx('ui-tabbar',minimized&&'is-min')}" aria-label="${esc(label)}" style="--tabs:${items.length}"><span class="ui-tabbar__lens" style="--i:${i}" aria-hidden="true"></span>${items.map(t=>`<button type="button" class="ui-tab"${act(action,t.id)}${t.id===current?' aria-current="page"':''}>${icon(t.icon,'lg')}<span>${esc(t.label)}</span>${t.badge?`<span class="ui-badge" aria-label="${t.badge} uutta">${t.badge}</span>`:''}</button>`).join('')}</nav>`;
   },
   segmented({options,value,action,label,flush}){
     return `<div class="${cx('ui-segmented',flush&&'ui-segmented--flush')}" role="radiogroup" aria-label="${esc(label)}">${options.map(o=>`<button type="button" role="radio" aria-checked="${o.value===value}" tabindex="${o.value===value?0:-1}"${act(action,o.value)}>${esc(o.label)}${o.badge?` <span class="ui-badge">${o.badge}</span>`:''}</button>`).join('')}</div>`;

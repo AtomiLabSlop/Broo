@@ -302,6 +302,13 @@
   --material-glass-strong: color-mix(in srgb, var(--b-elevated) 88%, transparent);
   --material-stroke:       color-mix(in srgb, var(--b-text) 10%, transparent);
   --material-highlight:    inset 0 1px 0 color-mix(in srgb, var(--p-white) 40%, transparent);
+  /* Clear glass for the tab bar and floating buttons (closer to iOS 26 Liquid Glass): more see-through,
+     with a specular rim (bright top edge, faint lower edge, thin inner ring) instead of a flat border */
+  --material-glass-clear:  light-dark(color-mix(in srgb, var(--b-surface) 58%, transparent), color-mix(in srgb, var(--b-surface) 74%, transparent));
+  --material-lens:         color-mix(in srgb, var(--b-text) 9%, transparent);
+  --material-specular:     inset 0 1px 1px light-dark(color-mix(in srgb, var(--p-white) 85%, transparent), color-mix(in srgb, var(--p-white) 28%, transparent)),
+                           inset 0 -1px 1px light-dark(color-mix(in srgb, var(--p-white) 45%, transparent), color-mix(in srgb, var(--p-white) 10%, transparent)),
+                           inset 0 0 0 1px light-dark(color-mix(in srgb, var(--p-white) 35%, transparent), color-mix(in srgb, var(--p-white) 12%, transparent));
 
   /* Fixed: same in both appearances */
   --color-fixed-light: var(--p-white);
@@ -309,7 +316,7 @@
   --color-accent-2:    var(--b-supporting);
 }
 @media (prefers-reduced-transparency: reduce){
-  :root,[data-brand]{--material-glass:var(--bg-elevated-2);--material-glass-strong:var(--bg-elevated-2)}
+  :root,[data-brand]{--material-glass:var(--bg-elevated-2);--material-glass-strong:var(--bg-elevated-2);--material-glass-clear:var(--bg-elevated-2)}
 }
 
 /* ---------- 5. Typography (Apple Dynamic Type scale, rem = scales with user text size) ---------- */
@@ -372,8 +379,9 @@
 
   --material-blur: blur(24px) saturate(180%);
   --material-blur-thin: blur(10px);
+  --material-blur-clear: blur(14px) saturate(200%);
 }
-@media (prefers-reduced-transparency: reduce){:root{--material-blur:none;--material-blur-thin:none}}
+@media (prefers-reduced-transparency: reduce){:root{--material-blur:none;--material-blur-thin:none;--material-blur-clear:none}}
 
 /* ---------- 9. Motion ---------- */
 :root{
@@ -405,7 +413,7 @@
 :root{
   --comp-badge:18px; --comp-dot:10px; --comp-track-h:6px; --comp-pip-h:4px; --comp-typing-dot:8px;
   --comp-textarea-min:96px; --comp-choice-min:104px; --comp-grabber-w:36px; --comp-grabber-h:5px;
-  --comp-alert-w:300px; --comp-toast-offset:92px; --comp-cover-bottom:7.5rem; --type-large-title-fit:11cqi; --type-title1-fit:8.5cqi; --type-score-fit:16cqi; --comp-cover-max:300px; --comp-cover-top:5.5rem;
+  --comp-alert-w:300px; --comp-toast-offset:calc(var(--comp-tabbar-h) + var(--comp-tabbar-inset) + var(--space-4)); /* iOS 26 tab bar, measured: 62 pt capsule, 21 pt from left/right/bottom screen edges, 4 pt padding */ --comp-tabbar-h:62px; --comp-tabbar-inset:21px; --comp-tabbar-pad:4px; --comp-cover-bottom:7.5rem; --type-large-title-fit:11cqi; --type-title1-fit:8.5cqi; --type-score-fit:16cqi; --comp-cover-max:300px; --comp-cover-top:5.5rem;
   --comp-lock-badge:20px; --comp-icon-tile:36px; --comp-empty-mark:64px; --comp-empty-icon:30px;
   --comp-starter-max:250px; --comp-trait-knob:22px; --comp-legend-dot:12px; --comp-bot-mark:30px;
   --comp-bot-mark-type:9px; --comp-photo-w:180px; --comp-collage-h:min(40vh,300px); --comp-collage-single-h:200px;
