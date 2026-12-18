@@ -199,9 +199,9 @@ const BRO={
 
   /* Match Score: badge on media, meter panel, or inline text */
   matchScore({value,variant='overlay',text,end}){
-    if(variant==='meter')return `<div class="bro-score bro-score--meter" role="group" aria-label="Yhteensopivuus ${value} %"><b>${value} %</b><span>${esc(text||'')}</span></div>`;
-    if(variant==='inline')return `<span class="t-strong">${value} % synkkaa</span>`;
-    return `<span class="${cx('bro-score','bro-score--overlay',end&&'bro-score--overlay-end')}" role="img" aria-label="Yhteensopivuus ${value} %"><span aria-hidden="true">${value} %</span><small aria-hidden="true">synkkaa</small></span>`;
+    if(variant==='meter')return `<div class="bro-score bro-score--meter" role="group" aria-label="Yhteensopivuus ${value} %"><b>${value}\u00a0%</b><span>${esc(text||'')}</span></div>`;
+    if(variant==='inline')return `<span class="t-strong">${value}\u00a0% yhteensopivuus</span>`;
+    return `<span class="${cx('bro-score','bro-score--overlay',end&&'bro-score--overlay-end')}" role="img" aria-label="Yhteensopivuus ${value} %"><span aria-hidden="true">${value}\u00a0%</span><small aria-hidden="true">sopivuus</small></span>`;
   },
 
   /* Interest Chip: neutral, shared (you both like it), selectable, cover */
@@ -245,7 +245,7 @@ const BRO={
 
   /* Bro Card: the daily suggestion */
   broCard({person,score,reasons,looking,revealed,showDistance,openAction='prof'}){
-    return `<article class="bro-card" id="card" aria-label="${esc(person.n)}, ${person.a}"><button type="button" class="bro-card__media"${act(openAction,person.id)}>${BRO.profileReveal({person,revealed,name:BRO.nameplate({person,showDistance})})}${BRO.matchScore({value:score})}<span class="vh"> – avaa profiili</span></button><div class="bro-card__body">${BRO.reasons({items:reasons,title:'Miksi te synkkaatte'})}</div><p class="bro-card__foot">Etsii: <b>${esc(looking)}</b></p></article>`;
+    return `<article class="bro-card" id="card" aria-label="${esc(person.n)}, ${person.a}"><button type="button" class="bro-card__media"${act(openAction,person.id)}>${BRO.profileReveal({person,revealed,name:BRO.nameplate({person,showDistance})})}${BRO.matchScore({value:score})}<span class="vh"> – avaa profiili</span></button><div class="bro-card__body">${BRO.reasons({items:reasons,title:'Miksi sovitte yhteen'})}</div><p class="bro-card__foot">Etsii: <b>${esc(looking)}</b></p></article>`;
   },
 
   /* Daily Bro Progress: limited set, never endless */

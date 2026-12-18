@@ -154,7 +154,7 @@ Never use it for content cards, lists or primary surfaces. With `prefers-reduced
 | Chat parts | `bubble`, `sender`, `note`, `typing`, `meetCard`, `starters`, `composer` | Moving from message to meeting is one tap |
 | Profile parts | `prompt`, `trait`, `idea`, `feature`, `tool` | – |
 | Theme Preview | `themePreview({appearance})` (`light`, `dark`, `system` = halves side by side) | A tiny static screen drawn with the real tokens in a forced appearance; used in the onboarding appearance step inside `UI.choice({media})`. Choosing applies the theme at once |
-| Onboarding bot | `botSay()` in app.js + `.bro-bot`, `BRO.typing` | One bubble at a time, `--dur-bot-pause` apart, typing indicator between, `role=log`. Inputs stay usable while the bot talks. Bubbles already on screen get `.bro-bot__bubble--still` on re-render, so a chip tap does not replay them (asserted in the test). The rest of the profile (photo, bio, 5+ interests, verification) is a checklist in Minä, not extra onboarding steps |
+| Onboarding conversation | `botSay()` in app.js (the app's own welcoming voice, not a named bot persona) + `.bro-bot`, `BRO.typing` | One bubble at a time, `--dur-bot-pause` apart, typing indicator between, `role=log`. Inputs stay usable while the bot talks. Bubbles already on screen get `.bro-bot__bubble--still` on re-render, so a chip tap does not replay them (asserted in the test). The rest of the profile (photo, bio, 5+ interests, verification) is a checklist in Minä, not extra onboarding steps |
 | Celebration | `takeover` | Brand field. Used for matches only, never for upsell |
 
 ## Brand system (Layer 4b)
@@ -177,7 +177,7 @@ Brand rules that the showcase documents in Finnish:
 - **Photography.** Groups doing something together, natural light, real Finnish places, mixed ages and backgrounds. No couples, sunsets, six-packs, stock high-fives or AI-generated people. Optional Deep Forest duotone for headline backgrounds.
 - **Illustration.** Flat portraits from `art()` plus the four geometric primitives. No gradients, no 3D, no "AI sheen".
 - **Iconography.** SF-Symbol-style line icons from `ICONS`, 1.75 stroke, rounded joins. One icon = one meaning.
-- **Tone of voice.** Direct, warm, a little playful; never playful about safety, money or privacy. Uses "sä/sun" in casual copy. Do/don't pairs for ten situations are in `ds.html` → Äänensävy.
+- **Tone of voice.** Direct, warm, a little playful; never playful about safety, money or privacy. Friendly standard Finnish with informal "sinä" address: no slang and no spoken forms (sä, sun, mä) in the app's own voice (bot, buttons, titles, conversation starters, toasts). Sample users' own texts (bios, chats) may stay colloquial. Do/don't pairs for ten situations are in `ds.html` → Äänensävy.
 - **Marketing tokens.** Marketing frames use the fixed `--brand-*` tokens (lime, pressed lime, forest, paper, sage, ink) so a poster looks the same whatever appearance the viewer's device is in. App UI never uses `--brand-*`.
 
 ## Production-ready vs simulated

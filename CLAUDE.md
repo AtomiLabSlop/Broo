@@ -20,7 +20,7 @@ Broo is a Finnish, friendship-first social app. It is never a dating app. All us
 - Marketing frames use the fixed `--brand-*` tokens so they look the same in any appearance. App UI never uses `--brand-*`; it uses semantic tokens.
 - Store screenshots show real components inside `BRO.device`, never mock images.
 - Photography placeholders are briefs (`BRO.photo`). Never generate or insert AI people.
-- Copy follows the tone of voice in `ds.html` → Äänensävy: direct, warm, a little playful, never playful about safety, money or privacy.
+- Copy follows the tone of voice in `ds.html` → Äänensävy: direct, warm, a little playful, never playful about safety, money or privacy. Friendly standard Finnish (sinä, sinun); no slang or spoken forms (sä, sun, mä, "synkkaa", "meininki") in the app's own voice. Sample users' own texts may be colloquial.
 
 ## Mandatory: use the design system
 
