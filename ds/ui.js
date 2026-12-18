@@ -57,6 +57,33 @@ function shapes(seed){
   ][v];
   return `<svg class="bro-reveal__shapes" viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${g}</svg>`;
 }
+/* Aurora Field generator: deterministic per person (id + sorted interests; never age, place, gender).
+   FNV-1a seed -> Mulberry32. Returns field centres/sizes in % of the card, blur in px, opacity, rotation.
+   Centres stay above 62 % of card height (calm name zone) and at least 22 % of the diagonal apart. */
+const AURORA={
+  a:{x:[-5,35],y:[-10,24],w:[58,76],h:[52,70],b:[42,56],o:[.40,.52]},
+  b:{x:[65,105],y:[0,42],w:[50,68],h:[56,76],b:[44,60],o:[.25,.36]},
+  c:{x:[24,78],y:[26,54],w:[62,82],h:[32,48],b:[48,64],o:[.20,.30],r:[-24,24]}
+};
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return h>>>0};
+const mulberry=a=>()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+function auroraFields(id,interests=[]){
+  const rnd=mulberry(fnv(String(id)+'|'+[...interests].map(String).sort().join('|')));
+  const pick=([lo,hi])=>lo+(hi-lo)*rnd(),MIN=22*Math.SQRT2,out={};
+  for(const k of ['a','b','c']){
+    const R=AURORA[k],gap=c=>Math.min(Infinity,...Object.values(out).map(p=>Math.hypot(p.x-c.x,p.y-c.y)));
+    let f=null;                                   /* regenerate a crowded centre; keep the roomiest try */
+    for(let t=0;t<48&&!(f&&gap(f)>=MIN);t++){const c={x:pick(R.x),y:pick(R.y)};if(!f||gap(c)>gap(f))f=c}
+    Object.assign(f,{w:pick(R.w),h:pick(R.h),b:pick(R.b),o:pick(R.o)});
+    if(R.r)f.r=pick(R.r);
+    out[k]=f;
+  }
+  return out;
+}
+function aurora(id,interests){
+  const F=auroraFields(id,interests),r=n=>Math.round(n*10)/10;
+  return `<span class="bro-aurora" aria-hidden="true">${['a','b','c'].map(k=>{const f=F[k];return `<i class="bro-aurora__${k}" style="--x:${r(f.x)}%;--y:${r(f.y)}%;--w:${r(f.w)}%;--h:${r(f.h)}%;--b:${r(f.b)}px;--o:${f.o.toFixed(2)}${f.r!=null?`;--r:${r(f.r)}deg`:''}"></i>`}).join('')}</span>`;
+}
 /* Portrait illustration (stands in for profile photos) */
 function art(a){
   const f=v=>`style="fill:${col(v)}"`,seed=(a.h||'')+(a.hc||'')+(a.sk||'')+(a.bg||'');
@@ -222,6 +249,9 @@ const BRO={
     return `<span class="${cx('bro-verify','bro-verify--'+variant)}">${icon('verified','xs')}Varmennettu</span>`;
   },
 
+  /* Aurora Field: background of the locked profile card; same person always gets the same field */
+  aurora({id,interests=[]}){return aurora(id,interests)},
+
   /* Profile Reveal: photo stays locked until a mutual match */
   /* Locked: one column (interests, photo hint, name) that grows with text; nothing overlaps.
      person.ph===0 means no photo yet; otherwise the hint says a photo is waiting for both of you. */
@@ -229,7 +259,7 @@ const BRO={
     if(revealed)return `<div class="${cx('bro-reveal',tall&&'bro-reveal--tall',animate&&'bro-reveal--animate')}">${art(person.art)}${name||''}</div>`;
     const ph=person.ph!==0;
     const hint=`<div class="bro-reveal__hint"><span class="bro-reveal__ph" aria-hidden="true">${icon('person')}<i>${icon('lock','xs')}</i></span><span><b>${ph?'Profiilissa on kuva':'Ei vielä kuvaa'}</b><span>${ph?'Näette toistenne kuvat, kun olette broja.':'Kun kuva lisätään, se näkyy vain broille.'}</span></span></div>`;
-    return `<div class="${cx('bro-reveal','bro-reveal--locked',tall&&'bro-reveal--tall')}"><div class="bro-reveal__cover">${shapes(person.id||person.n)}<div class="bro-reveal__interests">${person.in.slice(0,4).map(i=>BRO.interestChip({label:i,cover:true})).join('')}</div>${hint}${name||''}</div></div>`;
+    return `<div class="${cx('bro-reveal','bro-reveal--locked',tall&&'bro-reveal--tall')}"><div class="bro-reveal__cover">${aurora(person.id||person.n,person.in||[])}<div class="bro-reveal__interests">${person.in.slice(0,4).map(i=>BRO.interestChip({label:i,cover:true})).join('')}</div>${hint}${name||''}</div></div>`;
   },
   nameplate({person,showDistance}){
     return `<div class="bro-reveal__name"><h2>${esc(person.n)}, ${person.a}</h2><div class="bro-reveal__meta">${person.pn?UI.tag({label:person.pn,variant:'media'}):''}${icon('pin','sm')}<span>${esc(person.ar)}${showDistance?` · ${String(person.km).replace('.',',')} km`:''}</span>${BRO.verification({verified:person.v})}</div></div>`;
@@ -332,5 +362,5 @@ const BRO={
   }
 };
 
-window.BRODS={esc,cx,icon,art,shapes,col,onCol,Theme,UI,BRO,ICONS};
+window.BRODS={esc,cx,icon,art,shapes,auroraFields,col,onCol,Theme,UI,BRO,ICONS};
 })();

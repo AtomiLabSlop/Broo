@@ -11,7 +11,7 @@ Broo is a Finnish, friendship-first social app. It is never a dating app. All us
 - **Typography.** The brand typeface (`--font-brand`) is only for the wordmark, onboarding, celebrations and the Plus hero. Everything functional uses SF Pro via `--font-system`.
 - **Dark mode.** Forest-tinted near-black, never pure black. Surfaces get lighter as they rise, and the lime stays the same.
 - **Palette and appearance.** These are separate properties (`data-brand`, `data-appearance`). The experimental palettes (Electric Social, Human Connection, Social Orange, Digital Lavender) exist only in `ds.html`; never expose them to end users.
-- **Off-limits.** Dating-app cues, romance, stereotypical masculinity, gaming aesthetics, generic AI illustration, heavy gradients and decorative effects.
+- **Off-limits.** Dating-app cues, romance, stereotypical masculinity, gaming aesthetics, generic AI illustration, heavy gradients and decorative effects. One exception: the Aurora Field on the locked profile card (`BRO.aurora`), see DESIGN-SYSTEM.md.
 
 ## Brand assets
 

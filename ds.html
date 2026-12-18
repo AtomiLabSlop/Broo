@@ -7,8 +7,8 @@
 <meta name="claude:search" content="Internal Broo brand and design system: brand principles, logo system, app icon, clear space, brand typography, geometric patterns, photography and illustration direction, tone of voice, marketing, App Store and social templates, plus the design system with the Urban Lime identity and four experimental palettes: colour primitives and semantic tokens, typography, spacing, radius, elevation, materials, icons, motion, base iOS-style components and Broo product components, each shown in light and dark side by side with interaction states, a brand palette switcher, text scaling, reduced motion and a live contrast and touch target audit.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ds/tokens.css?v=202612180748">
-<link rel="stylesheet" href="ds/components.css?v=202612180748">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/components.css">
 <style>
 /* Showcase chrome: uses the same tokens; no raw values beyond layout breakpoints */
 html.ds-root,body.ds{height:auto;overflow:visible}
@@ -93,6 +93,7 @@ body.ds{background:var(--bg-grouped)}
 .ds-screens figure{margin:0;text-align:center}
 .ds-screens figcaption{font-size:var(--type-footnote-size);color:var(--text-secondary);margin-top:var(--space-3)}
 .ds-screens .ds-iframe{margin:0}
+.ds-aurora-tile{position:relative;aspect-ratio:390/380;border-radius:var(--radius-xl);overflow:hidden;background:var(--profile-aurora-base);display:flex;align-items:flex-end;padding:var(--space-4);color:var(--text-on-dark);text-shadow:var(--profile-aurora-text-shadow)}.ds-aurora-tile>b{position:relative;font-size:var(--type-title2-size)}
 </style>
 </head>
 <body class="ds">
@@ -108,7 +109,7 @@ body.ds{background:var(--bg-grouped)}
 </header>
 <main class="ds-main" id="ds"></main>
 
-<script src="ds/ui.js?v=202612180748"></script>
+<script src="ds/ui.js"></script>
 <script>
 {
 const {UI,BRO,icon,esc,art,shapes,Theme,ICONS}=window.BRODS;
@@ -266,6 +267,7 @@ function build(){
 
   H.push(sec('bro','Broo-komponentit','Tuotteen omat komponentit kantavat Urban Lime -identiteettiä: profiilikortit ovat Deep Forest -pohjalla, muodot litteitä ja geometrisia, ja lime toimii korostuksena. Kuvan paljastus mätsin jälkeen on ennallaan.',
     panes(()=>`${demo('Bro Card · lukittu',bleed(BRO.broCard({person:aino,score:87,reasons,looking:'Treenibro, Kahvibro',revealed:false,showDistance:true,openAction:'noop'})))}
+    ${demo('Aurora Field',`<div class="l-grid-2">${[['jere',['Maastopyöräily','Lautapelit','Retkeily','Sauna'],'Jere, 34'],['aino',['Kirpputorit','Jooga','Keikat','Koirat'],'Aino, 31'],['alex',['Valokuvaus','Ruoanlaitto','Elokuvat','Juoksu'],'Alex, 36'],['linh',['Valokuvaus','Ramen','Keikat','Kiipeily'],'Linh, 28'],['pekka',['Kalastus','Sauna','Retkeily','Frisbeegolf'],'Pekka, 52'],['kai',['Keramiikka','Leffat','Kirjat','Podcastit'],'Kai, 29']].map(([id,i,n])=>`<div class="ds-aurora-tile">${BRO.aurora({id,interests:i})}<b>${n}</b></div>`).join('')}</div>`,'Lukitun profiilikortin tausta. Syntyy tunnisteesta ja kiinnostuksista, ei iästä, paikasta tai sukupuolesta. Sama ihminen saa aina saman kentän, ja tausta on tumma molemmissa teemoissa.')}
     ${demo('Profile Reveal',`<div class="l-grid-2">${BRO.profileReveal({person:jere,revealed:false})}${BRO.profileReveal({person:jere,revealed:true})}</div>`,'Vasemmalla ennen mätsiä, oikealla sen jälkeen.')}
     ${demo('Match Score',`<div class="l-row">${BRO.matchScore({value:92}).replace('bro-score--overlay','')}</div>${BRO.matchScore({value:97,variant:'meter',text:'3 yhteistä kiinnostusta ja samanlainen luonne.'})}`,'Informatiivinen, ei kilpailullinen: aina perustelujen kanssa.')}
     ${demo('Interest Chip',UI.chips(BRO.interestChip({label:'Frisbeegolf'})+BRO.interestChip({label:'Kahvi',shared:true})+BRO.interestChip({label:'Sauna',action:'noop',selected:true})))}

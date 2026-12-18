@@ -72,6 +72,16 @@
   --b-focus:light-dark(#48651D,#D1F34A);
   --b-sheet:light-dark(#F5F5EF,#29362E);
 }
+/* Aurora Field (locked profile card). Hand-written, not generated: a fixed dark brand object,
+   identical in light and dark appearance. Fields use Urban Lime only. */
+:root{
+  --b-aurora-base:linear-gradient(145deg,#315548 0%,#243E35 56%,#1B332B 100%);
+  --b-aurora-a:#D1F34A; --b-aurora-b:#DCE3D7; --b-aurora-c:#ADC927;
+  --b-aurora-shade:linear-gradient(to bottom,transparent 38%,rgb(23 27 24 / .28) 58%,rgb(23 27 24 / .88) 100%);
+  --b-aurora-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --b-aurora-noise-opacity:.035;
+  --b-aurora-text-shadow:0 1px 3px rgb(23 27 24 / .4);
+}
 /* Electric Social (experimental) */
 [data-brand=electric-social]{
   --b-bg:light-dark(#F5F4F0,#0e1018);
@@ -268,6 +278,14 @@
   --profile-fg:     var(--b-profile-fg);
   --profile-shape:  var(--b-profile-shape);
   --profile-accent: var(--b-brand);
+  --profile-aurora-base:  var(--b-aurora-base);
+  --profile-aurora-a:     var(--b-aurora-a);
+  --profile-aurora-b:     var(--b-aurora-b);
+  --profile-aurora-c:     var(--b-aurora-c);
+  --profile-aurora-shade: var(--b-aurora-shade);
+  --profile-aurora-noise: var(--b-aurora-noise);
+  --profile-aurora-noise-opacity: var(--b-aurora-noise-opacity);
+  --profile-aurora-text-shadow: var(--b-aurora-text-shadow);
   --profile-tone:   color-mix(in srgb, var(--b-profile-fg) 62%, var(--b-brand));
   --match-bg:       var(--b-match-bg);
   --match-fg:       var(--b-match-fg);

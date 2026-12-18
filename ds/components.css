@@ -317,7 +317,17 @@ textarea.ui-field{resize:none;min-height:var(--comp-textarea-min);line-height:va
 .bro-reveal--locked.bro-reveal--tall{min-height:var(--size-hero-tall)}
 .bro-reveal--locked::after{display:none}
 .bro-reveal--locked .bro-reveal__cover{position:relative;inset:auto;flex:1;align-items:stretch;justify-content:flex-end;gap:var(--space-4);padding:var(--comp-cover-top) var(--space-5) var(--space-5)}
-.bro-reveal--locked .bro-reveal__cover>:not(.bro-reveal__shapes){position:relative}
+.bro-reveal--locked .bro-reveal__cover{background:var(--profile-aurora-base);color:var(--text-on-dark)}
+.bro-reveal--locked .bro-reveal__name{text-shadow:var(--profile-aurora-text-shadow)}
+.bro-reveal--locked .bro-reveal__cover>:not(.bro-aurora){position:relative;z-index:1}
+/* Aurora Field: three blurred brand fields + fine texture + calm bottom zone. Per-card values come from BRO.aurora(). */
+.bro-aurora{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0;contain:paint}
+.bro-aurora>i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:50%;opacity:var(--o);filter:blur(var(--b));transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.bro-aurora>.bro-aurora__a{background:var(--profile-aurora-a)}
+.bro-aurora>.bro-aurora__b{background:var(--profile-aurora-b)}
+.bro-aurora>.bro-aurora__c{background:var(--profile-aurora-c)}
+.bro-aurora::before{content:'';position:absolute;inset:0;background:var(--profile-aurora-noise);opacity:var(--profile-aurora-noise-opacity);mix-blend-mode:soft-light}
+.bro-aurora::after{content:'';position:absolute;inset:0;background:var(--profile-aurora-shade)}
 .bro-reveal--locked .bro-reveal__interests{justify-content:flex-start;max-width:none;overflow:visible}
 .bro-reveal--locked .bro-reveal__name{position:relative;left:auto;right:auto;bottom:auto}
 .bro-reveal__hint{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3);border-radius:var(--radius-lg);background:var(--color-fixed-light);color:var(--text-on-light);text-align:left}
