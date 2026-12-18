@@ -174,8 +174,8 @@ const UI={
     if(locked)return `<span class="${cx(c,'ui-avatar--locked')}" role="img" aria-label="${esc(person.n)}, kuva piilossa"><b aria-hidden="true">${esc(person.n[0])}</b><i aria-hidden="true">${icon('lock','xs')}</i></span>`;
     return `<span class="${c}" aria-hidden="true">${person.photo?`<img src="${esc(person.photo)}" alt="">`:art(person.art)}</span>`;
   },
-  choice({title,desc,selected,action,value,price}){
-    return `<button type="button" class="${cx('ui-choice',price&&'ui-choice--price')}" aria-pressed="${!!selected}"${act(action,value)}><b>${esc(title)}</b><span>${esc(desc)}</span></button>`;
+  choice({title,desc,selected,action,value,price,media}){
+    return `<button type="button" class="${cx('ui-choice',price&&'ui-choice--price',media&&'ui-choice--media')}" aria-pressed="${!!selected}"${act(action,value)}>${media?`<span class="ui-choice__media" aria-hidden="true">${media}</span>`:''}<b>${esc(title)}</b>${desc?`<span>${esc(desc)}</span>`:''}</button>`;
   },
   card({body,variant,className,tag='div'}){return `<${tag} class="${cx('ui-card',variant&&'ui-card--'+variant,className)}">${body}</${tag}>`},
   sheet({title,lead,body,id='sheet'}){
@@ -233,6 +233,14 @@ const BRO={
   },
   nameplate({person,showDistance}){
     return `<div class="bro-reveal__name"><h2>${esc(person.n)}, ${person.a}</h2><div class="bro-reveal__meta">${person.pn?UI.tag({label:person.pn,variant:'media'}):''}${icon('pin','sm')}<span>${esc(person.ar)}${showDistance?` · ${String(person.km).replace('.',',')} km`:''}</span>${BRO.verification({verified:person.v})}</div></div>`;
+  },
+
+  /* Theme preview: a tiny static screen drawn with the real tokens in a forced appearance.
+     appearance = light | dark | system (system shows light and dark halves side by side) */
+  themePreview({appearance='light'}={}){
+    const screen=`<span class="bro-themeprev__screen"><i class="bro-themeprev__title"></i><i class="bro-themeprev__card"></i><i class="bro-themeprev__line"></i><i class="bro-themeprev__line bro-themeprev__line--short"></i><i class="bro-themeprev__tabs"><i></i></i></span>`;
+    if(appearance==='system')return `<span class="bro-themeprev bro-themeprev--split"><span class="bro-themeprev__half" data-appearance="light">${screen}</span><span class="bro-themeprev__half bro-themeprev__half--end" data-appearance="dark">${screen}</span></span>`;
+    return `<span class="bro-themeprev" data-appearance="${appearance==='dark'?'dark':'light'}">${screen}</span>`;
   },
 
   /* Bro Card: the daily suggestion */

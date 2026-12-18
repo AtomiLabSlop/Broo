@@ -413,7 +413,7 @@
 :root{
   --comp-badge:18px; --comp-dot:10px; --comp-track-h:6px; --comp-pip-h:4px; --comp-typing-dot:8px;
   --comp-textarea-min:96px; --comp-choice-min:104px; --comp-grabber-w:36px; --comp-grabber-h:5px;
-  --comp-alert-w:300px; --comp-toast-offset:calc(var(--comp-tabbar-h) + var(--comp-tabbar-inset) + var(--space-4)); /* iOS 26 tab bar, measured: 62 pt capsule, 21 pt from left/right/bottom screen edges, 4 pt padding */ --comp-tabbar-h:62px; --comp-tabbar-inset:21px; --comp-tabbar-pad:4px; --comp-cover-bottom:7.5rem; --type-large-title-fit:11cqi; --type-title1-fit:8.5cqi; --type-score-fit:16cqi; --comp-cover-max:300px; --comp-cover-top:5.5rem;
+  --comp-alert-w:300px; --comp-toast-offset:calc(var(--comp-tabbar-h) + var(--comp-tabbar-inset) + var(--space-4)); /* iOS 26 tab bar, measured: 62 pt capsule, 21 pt from left/right/bottom screen edges, 4 pt padding */ --comp-tabbar-h:62px; --comp-tabbar-inset:21px; --comp-tabbar-pad:4px; --comp-cover-bottom:7.5rem; --type-large-title-fit:11cqi; --type-title1-fit:8.5cqi; --type-score-fit:16cqi; --comp-cover-max:300px; --comp-cover-top:5.5rem; --comp-themeprev-max:160px;
   --comp-lock-badge:20px; --comp-icon-tile:36px; --comp-empty-mark:64px; --comp-empty-icon:30px;
   --comp-starter-max:250px; --comp-trait-knob:22px; --comp-legend-dot:12px; --comp-bot-mark:30px;
   --comp-bot-mark-type:9px; --comp-photo-w:180px; --comp-collage-h:min(40vh,300px); --comp-collage-single-h:200px;

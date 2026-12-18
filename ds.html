@@ -7,8 +7,8 @@
 <meta name="claude:search" content="Internal Broo brand and design system: brand principles, logo system, app icon, clear space, brand typography, geometric patterns, photography and illustration direction, tone of voice, marketing, App Store and social templates, plus the design system with the Urban Lime identity and four experimental palettes: colour primitives and semantic tokens, typography, spacing, radius, elevation, materials, icons, motion, base iOS-style components and Broo product components, each shown in light and dark side by side with interaction states, a brand palette switcher, text scaling, reduced motion and a live contrast and touch target audit.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ds/tokens.css?v=202612171101">
-<link rel="stylesheet" href="ds/components.css?v=202612171101">
+<link rel="stylesheet" href="ds/tokens.css?v=202612180647">
+<link rel="stylesheet" href="ds/components.css?v=202612180647">
 <style>
 /* Showcase chrome: uses the same tokens; no raw values beyond layout breakpoints */
 html.ds-root,body.ds{height:auto;overflow:visible}
@@ -108,7 +108,7 @@ body.ds{background:var(--bg-grouped)}
 </header>
 <main class="ds-main" id="ds"></main>
 
-<script src="ds/ui.js?v=202612171101"></script>
+<script src="ds/ui.js?v=202612180647"></script>
 <script>
 {
 const {UI,BRO,icon,esc,art,shapes,Theme,ICONS}=window.BRODS;
@@ -269,6 +269,7 @@ function build(){
     ${demo('Profile Reveal',`<div class="l-grid-2">${BRO.profileReveal({person:jere,revealed:false})}${BRO.profileReveal({person:jere,revealed:true})}</div>`,'Vasemmalla ennen mätsiä, oikealla sen jälkeen.')}
     ${demo('Match Score',`<div class="l-row">${BRO.matchScore({value:92}).replace('bro-score--overlay','')}</div>${BRO.matchScore({value:97,variant:'meter',text:'3 yhteistä kiinnostusta ja samanlainen meininki.'})}`,'Informatiivinen, ei kilpailullinen: aina perustelujen kanssa.')}
     ${demo('Interest Chip',UI.chips(BRO.interestChip({label:'Frisbeegolf'})+BRO.interestChip({label:'Kahvi',shared:true})+BRO.interestChip({label:'Sauna',action:'noop',selected:true})))}
+    ${demo('Theme Preview',`<div class="l-grid-3">${[['system','Automaat\u00adtinen'],['light','Vaalea'],['dark','Tumma']].map(([v,t],i)=>UI.choice({title:t,selected:!i,action:'noop',media:BRO.themePreview({appearance:v})})).join('')}</div>`,'Rekisteröitymisen ulkoasuvalinta: pieni näkymä oikeilla tokeneilla pakotetussa ulkoasussa. UI.choice + media.')}
     ${demo('Group Card',bleed(BRO.groupCard({group:grp,score:80,count:'4 jäsentä',reasons:[['spark','Yhteiset jutut: Kahvi ja Sauna'],['calendar','Sunnuntaisin Malmin radalla']],tags:UI.tag({label:'Hakee 2 uutta',variant:'action'}),members:BRO.members({list:grp.mem}),primary:UI.button({label:'Hae mukaan',variant:'filled',size:'sm',grow:true,action:'noop'}),openAction:'noop'})))}
     ${demo('Conversation Preview',bleed(BRO.convoList([BRO.conversationPreview({avatar:UI.avatar({person:aino,round:true}),name:'Aino',preview:'Lähdetkö torstaina kokeilemaan?',unread:true,action:'noop'}),BRO.conversationPreview({avatar:UI.avatar({group:grp}),name:grp.n,preview:'Mira: Kuka tuo eväät?',action:'noop'})]),'var(--layout-margin)'))}
     ${demo('Keskustelu',`<div class="bro-thread" style="padding:0">${BRO.note('Olette broja!')}${BRO.bubble({text:'Moi! Ootko käynyt Sörkan boulderpaikalla?'})}${BRO.bubble({text:'En vielä! Onko se hyvä?',me:true})}${BRO.meetCard({m:{act:'Boulderointi',day:'Torstaina',time:'Illalla',ok:1}})}${BRO.typing()}</div>`)}

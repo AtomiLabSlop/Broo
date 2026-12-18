@@ -135,7 +135,7 @@ Never use it for content cards, lists or primary surfaces. With `prefers-reduced
 
 ## Base components (`BRODS.UI`)
 
-`button` (variants `filled | tinted | gray | neutral | plain | inverse | on-inverse | destructive | on-brand | on-brand-ghost`; states pressed, `loading` and `disabled`; sizes `sm | md | lg`; `block`, `grow`, `href`), `iconButton` (`glass | gray | filled`), `navbar` (`large | inline | overlay`, `identity`), `tabbar`, `segmented` (radiogroup with arrow keys), `list`, `cell` (icon, media, detail, chevron, trailing, destructive, disabled), `switchCell`, `section` (header, title, footer), `chip` (`aria-pressed`), `chips`, `tag` (`action | inverse | light | media | scrim`), `badge`, `field` (label, multiline, pill), `search`, `slider` (`disabled`), `stepper`, `progress`, `avatar` (person, locked, group, initial; `xs | sm | md | lg`, round, reveal), `choice`, `card`, `file`, `sheet`, `menu` (action sheet with Cancel), `alert` (alertdialog), `toast`.
+`button` (variants `filled | tinted | gray | neutral | plain | inverse | on-inverse | destructive | on-brand | on-brand-ghost`; states pressed, `loading` and `disabled`; sizes `sm | md | lg`; `block`, `grow`, `href`), `iconButton` (`glass | gray | filled`), `navbar` (`large | inline | overlay`, `identity`), `tabbar`, `segmented` (radiogroup with arrow keys), `list`, `cell` (icon, media, detail, chevron, trailing, destructive, disabled), `switchCell`, `section` (header, title, footer), `chip` (`aria-pressed`), `chips`, `tag` (`action | inverse | light | media | scrim`), `badge`, `field` (label, multiline, pill), `search`, `slider` (`disabled`), `stepper`, `progress`, `avatar` (person, locked, group, initial; `xs | sm | md | lg`, round, reveal), `choice` (`media` slot for a visual above the title), `card`, `file`, `sheet`, `menu` (action sheet with Cancel), `alert` (alertdialog), `toast`.
 
 ## BRO components (`BRODS.BRO`)
 
@@ -153,6 +153,7 @@ Never use it for content cards, lists or primary surfaces. With `prefers-reduced
 | Empty State | `emptyState` | Always offers a next step |
 | Chat parts | `bubble`, `sender`, `note`, `typing`, `meetCard`, `starters`, `composer` | Moving from message to meeting is one tap |
 | Profile parts | `prompt`, `trait`, `idea`, `feature`, `tool` | – |
+| Theme Preview | `themePreview({appearance})` (`light`, `dark`, `system` = halves side by side) | A tiny static screen drawn with the real tokens in a forced appearance; used in the onboarding appearance step inside `UI.choice({media})`. Choosing applies the theme at once |
 | Onboarding bot | `botSay()` in app.js + `.bro-bot`, `BRO.typing` | One bubble at a time, `--dur-bot-pause` apart, typing indicator between, `role=log`. Inputs stay usable while the bot talks. Bubbles already on screen get `.bro-bot__bubble--still` on re-render, so a chip tap does not replay them (asserted in the test). The rest of the profile (photo, bio, 5+ interests, verification) is a checklist in Minä, not extra onboarding steps |
 | Celebration | `takeover` | Brand field. Used for matches only, never for upsell |
 
@@ -218,7 +219,7 @@ Brand rules that the showcase documents in Finnish:
 
 Commands: `python3 tools/test-app.py --axe node_modules/axe-core/axe.min.js` and `python3 tools/test-showcase.py --axe …` (Playwright Chromium, axe-core 4.14.1, rules tagged WCAG 2.0/2.1/2.2 A and AA).
 
-**App:** 52 states per run (×3 viewports: 320×568, 390×844, 430×932) (onboarding 1–7 incl. birthday and the paced bot bubbles, under-16 block, 16–17 onboarding/Discover/Porukat/Me, legacy account age check, "Kenet haen" narrowed, Brotokolla from the meeting sheet, Discover, profile, match, chat, meeting sheet, connections, requests, groups, group chat, group match, create group, Me, edit, Brotokolla, Plus, Bro-bono, filters, report, alerts, "daily set seen").
+**App:** 56 states per run (onboarding is 10 steps: appearance, name, birthday, city, friend type, interests, personality, photo, settings, Brotokolla), (×3 viewports: 320×568, 390×844, 430×932) (onboarding 1–7 incl. birthday and the paced bot bubbles, under-16 block, 16–17 onboarding/Discover/Porukat/Me, legacy account age check, "Kenet haen" narrowed, Brotokolla from the meeting sheet, Discover, profile, match, chat, meeting sheet, connections, requests, groups, group chat, group match, create group, Me, edit, Brotokolla, Plus, Bro-bono, filters, report, alerts, "daily set seen").
 
 | Viewport | Appearance | Text | axe violations | Horizontal overflow | Text wider than its box | JS errors |
 | --- | --- | --- | --- | --- | --- | --- |
