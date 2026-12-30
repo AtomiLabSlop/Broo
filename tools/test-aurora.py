@@ -69,6 +69,28 @@ with sync_playwright() as p:
                     c = cr(fgc, brightest); worst = min(worst, (c, f"{pr['id']} {lbl} {w}px {theme}"))
                     check(c >= need, f"{pr['id']} {lbl} {w}px {theme}: contrast {c:.2f} < {need}")
     print(f"contrast: worst {worst[0]:.2f}:1 ({worst[1]})")
+    # groups: card title over a flipped field (calm top), hero text over a calm field
+    g0 = next(i for i, l in enumerate(src) if l.startswith('const G=['))
+    g1 = next(i for i, l in enumerate(src) if l.startswith('const GACC='))
+    gsrc = '\n'.join(src[g0:g1]).replace('const G=', 'G=', 1)
+    pg.evaluate("s=>{window.__G=new Function('let G;'+s+';return G')()}", gsrc)
+    groups = pg.evaluate("__G.map(g=>g.id)")
+    gworst = (99, '')
+    for theme in ('light', 'dark'):
+        pg.set_viewport_size({'width': 320, 'height': 900})
+        pg.evaluate("t=>document.documentElement.dataset.appearance=t", theme)
+        for gid in groups:
+            pg.evaluate("""id=>{const g=__G.find(x=>x.id===id);document.body.innerHTML=`<main>${BRODS.BRO.groupCard({group:g,score:80,count:'4 jäsentä',reasons:[],tags:'',members:'',primary:''})}<div class="bro-group-hero" style="min-height:260px">${BRODS.BRO.aurora({id:g.id,interests:g.in,mod:'calm'})}<h1>${g.n}</h1><p class="bro-group-hero__meta t-subhead">4 jäsentä · ${g.ar}</p></div></main>`}""", gid)
+            boxes = pg.evaluate("()=>['.bro-group__name','.bro-group-hero h1','.bro-group-hero__meta'].map(q=>{const e=document.querySelector(q),b=e.getBoundingClientRect(),c=getComputedStyle(e).color;return [b.x,b.y,b.width,b.height,c,q]})")
+            pg.evaluate("()=>{const s=document.createElement('style');s.id='hide';s.textContent='.bro-group__name,.bro-group-hero h1,.bro-group-hero__meta{color:transparent!important}';document.head.append(s)}")
+            img = Image.open(io.BytesIO(pg.screenshot(full_page=True))).convert('RGB'); pg.evaluate("()=>document.getElementById('hide').remove()")
+            for x, y, bw, bh, col, q in boxes:
+                fgc = tuple(int(v) for v in col[col.index('(')+1:-1].split(',')[:3])
+                crop = img.crop((int(x), int(y), int(x+bw), int(y+bh)))
+                data = list(crop.get_flattened_data()) if hasattr(crop, 'get_flattened_data') else list(crop.getdata())
+                c = cr(fgc, max(data, key=lum)); gworst = min(gworst, (c, f"{gid} {q} {theme}"))
+                check(c >= 4.5, f"{gid} {q} {theme}: contrast {c:.2f} < 4.5")
+    print(f"groups: {len(groups)} groups, worst {gworst[0]:.2f}:1 ({gworst[1]})")
     bad = [u for u in reqs if not u.startswith(('file:', 'data:', 'https://fonts.googleapis.com', 'https://fonts.gstatic.com'))]  # app fonts are not part of the card
     imgs = [u for u in reqs if u.split('?')[0].lower().endswith(('.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif'))]
     check(not bad, f"network requests: {bad[:3]}"); check(not imgs, f"raster requests: {imgs[:3]}")

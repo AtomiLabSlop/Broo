@@ -44,19 +44,9 @@ const col=v=>!v?'transparent':v[0]==='#'?v:`var(--illu-${v})`;              /* l
 const hexDark=h=>{const n=parseInt(h.slice(1),16);return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000<=150};
 const onCol=v=>(v&&v[0]==='#'?hexDark(v):ILLU_DARK.has(v))?'var(--text-on-dark)':'var(--text-on-light)';
 
-/* Urban Lime geometry: flat, bold abstract shapes on Deep Forest, lime accent.
-   Deterministic per seed so a person or group always gets the same composition. */
+/* Colour fields replace all geometry (30.12.2026): shapes() is kept as a short name for an Aurora Field. */
 const seedOf=str=>{let h=0;for(const ch of String(str))h=(h*31+ch.charCodeAt(0))>>>0;return h};
-function shapes(seed){
-  const v=seedOf(seed)%4,A='style="fill:var(--profile-accent)"',B='style="fill:var(--profile-shape)"';
-  const g=[
-    `<circle cx="248" cy="70" r="96" ${A}/><path d="M-40 360a120 120 0 01240 0z" ${B}/>`,
-    `<path d="M300 210v150H150a150 150 0 01150-150z" ${A}/><rect x="-30" y="20" width="140" height="140" transform="rotate(18 40 90)" ${B}/>`,
-    `<path d="M0 0h170L0 170z" ${A}/><circle cx="270" cy="250" r="110" ${B}/>`,
-    `<path d="M-20 250L320 120v60L-20 310z" ${A}/><circle cx="60" cy="60" r="70" ${B}/>`
-  ][v];
-  return `<svg class="bro-reveal__shapes" viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${g}</svg>`;
-}
+function shapes(seed,mod){return aurora(seed,[],mod)}
 /* Aurora Field generator: deterministic per person (id + sorted interests; never age, place, gender).
    FNV-1a seed -> Mulberry32. Returns field centres/sizes in % of the card, blur in px, opacity, rotation.
    Centres stay above 62 % of card height (calm name zone) and at least 22 % of the diagonal apart. */
@@ -80,11 +70,13 @@ function auroraFields(id,interests=[]){
   }
   return out;
 }
-function aurora(id,interests){
+/* mod: '' (forest, calm bottom for a name) | flip (calm top, for a title on top) | calm (dimmed all over, for text everywhere) | lime | paper (marketing surfaces) */
+function aurora(id,interests,mod){
   const F=auroraFields(id,interests),r=n=>Math.round(n*10)/10;
-  return `<span class="bro-aurora" aria-hidden="true">${['a','b','c'].map(k=>{const f=F[k];return `<i class="bro-aurora__${k}" style="--x:${r(f.x)}%;--y:${r(f.y)}%;--w:${r(f.w)}%;--h:${r(f.h)}%;--b:${r(f.b)}px;--o:${f.o.toFixed(2)}${f.r!=null?`;--r:${r(f.r)}deg`:''}"></i>`}).join('')}</span>`;
+  return `<span class="${cx('bro-aurora',mod&&mod.split(' ').map(m=>'bro-aurora--'+m).join(' '))}" aria-hidden="true">${['a','b','c'].map(k=>{const f=F[k];return `<i class="bro-aurora__${k}" style="--x:${r(f.x)}%;--y:${r(f.y)}%;--w:${r(f.w)}%;--h:${r(f.h)}%;--b:${r(f.b)}px;--o:${f.o.toFixed(2)}${f.r!=null?`;--r:${r(f.r)}deg`:''}"></i>`}).join('')}</span>`;
 }
 /* Portrait illustration (stands in for profile photos) */
+let artN=0;
 function art(a){
   const f=v=>`style="fill:${col(v)}"`,seed=(a.h||'')+(a.hc||'')+(a.sk||'')+(a.bg||'');
   const shirt=['var(--profile-fg)','var(--profile-accent)','var(--profile-tone)'][seedOf(seed+'s')%3];
@@ -97,8 +89,9 @@ function art(a){
   if(a.h==='buzz')top=`<path d="M100 135C102 98 128 88 150 88C176 88 198 100 200 135C190 118 172 108 150 108C128 108 110 118 100 135Z" ${f(a.hc)}/>`;
   if(a.h==='cap')top=`<path d="${sh}" ${f(a.hc)}/><path d="M96 126C98 88 124 76 150 76C178 76 202 90 204 126Z" style="fill:var(--profile-accent)"/><rect x="150" y="118" width="80" height="12" rx="6" style="fill:var(--profile-accent)"/>`;
   if(a.h==='hijab'){back=`<path d="M86 165C82 96 114 74 150 74C186 74 218 96 214 165C216 220 196 262 150 264C104 262 84 220 86 165Z" ${f(a.hc)}/>`;neck='';head=`<ellipse cx="150" cy="156" rx="42" ry="52" ${f(k)}/>`}
+  const u='af'+(++artN),F=auroraFields(seed),fl=['a','b','c'].map(k=>{const f=F[k];return `<ellipse cx="${(f.x*3).toFixed(1)}" cy="${(f.y*3.6).toFixed(1)}" rx="${(f.w*1.5).toFixed(1)}" ry="${(f.h*1.8).toFixed(1)}" transform="rotate(${(f.r||0).toFixed(1)} ${(f.x*3).toFixed(1)} ${(f.y*3.6).toFixed(1)})" style="fill:var(--profile-aurora-${k});opacity:${f.o.toFixed(2)}" filter="url(#${u}b${k})"/>`}).join(''),fd=['a','b','c'].map(k=>`<filter id="${u}b${k}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${(F[k].b*.6).toFixed(1)}"/></filter>`).join('');
   const acc=a.acc==='gl'?`<g style="fill:none;stroke:var(--color-fixed-dark)" stroke-width="5"><circle cx="130" cy="150" r="14"/><circle cx="170" cy="150" r="14"/><path d="M144 150h12"/></g>`:'';
-  return `<svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="300" height="360" style="fill:var(--profile-bg)"/>${shapes(seed).replace(/^<svg[^>]*>|<\/svg>$/g,'')}${back}<path d="M36 360C36 272 88 236 150 236C212 236 264 272 264 360Z" style="fill:${shirt}"/>${neck}${head}${top}${acc}</svg>`;
+  return `<svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>${fd}</defs><rect width="300" height="360" style="fill:var(--profile-aurora-mid)"/>${fl}${back}<path d="M36 360C36 272 88 236 150 236C212 236 264 272 264 360Z" style="fill:${shirt}"/>${neck}${head}${top}${acc}</svg>`;
 }
 
 /* ---------- Theme: appearance (System/Light/Dark) + brand palette ---------- */
@@ -250,7 +243,7 @@ const BRO={
   },
 
   /* Aurora Field: background of the locked profile card; same person always gets the same field */
-  aurora({id,interests=[]}){return aurora(id,interests)},
+  aurora({id,interests=[],mod}){return aurora(id,interests,mod)},
 
   /* Profile Reveal: photo stays locked until a mutual match */
   /* Locked: one column (interests, photo hint, name) that grows with text; nothing overlaps.
@@ -262,7 +255,7 @@ const BRO={
     return `<div class="${cx('bro-reveal','bro-reveal--locked',tall&&'bro-reveal--tall')}"><div class="bro-reveal__cover">${aurora(person.id||person.n,person.in||[])}<div class="bro-reveal__interests">${person.in.slice(0,4).map(i=>BRO.interestChip({label:i,cover:true})).join('')}</div>${hint}${name||''}</div></div>`;
   },
   nameplate({person,showDistance}){
-    return `<div class="bro-reveal__name"><h2>${esc(person.n)}, ${person.a}</h2><div class="bro-reveal__meta">${person.pn?UI.tag({label:person.pn,variant:'media'}):''}${icon('pin','sm')}<span>${esc(person.ar)}${showDistance?` · ${String(person.km).replace('.',',')} km`:''}</span>${BRO.verification({verified:person.v})}</div></div>`;
+    return `<div class="bro-reveal__name"><h2>${esc(person.n)}, ${person.a}</h2><div class="bro-reveal__meta">${icon('pin','sm')}<span>${esc(person.ar)}${showDistance?` · ${String(person.km).replace('.',',')} km`:''}</span>${BRO.verification({verified:person.v})}</div></div>`;
   },
 
   /* Theme preview: a tiny static screen drawn with the real tokens in a forced appearance.
@@ -296,7 +289,7 @@ const BRO={
 
   /* Group Card: a porukka in discovery */
   groupCard({group,score,count,reasons,tags,members,primary,openAction='grp'}){
-    return `<article class="bro-group"><button type="button" class="bro-group__head"${act(openAction,group.id)}>${shapes(group.id+'g')}<span class="bro-group__name">${esc(group.n)}</span>${members}${BRO.matchScore({value:score,end:true})}</button><div class="bro-group__body"><p class="t-subhead t-secondary">${esc(count)} · ${esc(group.ar)}</p><div class="l-cluster">${tags}</div>${BRO.reasons({items:reasons})}<div class="l-row" style="--gap:var(--space-3)">${primary}${UI.button({label:'Lisää',variant:'gray',size:'sm',action:openAction,value:group.id})}</div></div></article>`;
+    return `<article class="bro-group"><button type="button" class="bro-group__head"${act(openAction,group.id)}>${aurora(group.id,group.in,'flip')}<span class="bro-group__name">${esc(group.n)}</span>${members}${BRO.matchScore({value:score,end:true})}</button><div class="bro-group__body"><p class="t-subhead t-secondary">${esc(count)} · ${esc(group.ar)}</p><div class="l-cluster">${tags}</div>${BRO.reasons({items:reasons})}<div class="l-row" style="--gap:var(--space-3)">${primary}${UI.button({label:'Lisää',variant:'gray',size:'sm',action:openAction,value:group.id})}</div></div></article>`;
   },
 
   /* Conversation Preview */
@@ -315,7 +308,9 @@ const BRO={
   sender(name){return `<div class="bro-bubble-sender">${esc(name)}</div>`},
   note(text){return `<div class="bro-note">${esc(text)}</div>`},
   typing(){return `<div class="bro-typing" role="status" aria-label="Kirjoittaa"><i></i><i></i><i></i></div>`},
-  meetCard({m,them}){return `<div class="bro-meet"${them?' style="align-self:flex-start"':''}><span class="bro-meet__kicker">Tapaamisehdotus</span><b class="bro-meet__title">${esc(m.act)}</b><div class="t-subhead t-strong">${esc(m.day)} · ${esc(m.time)}${m.place?' · '+esc(m.place):''}</div><span class="${cx('bro-meet__status',m.ok&&'bro-meet__status--ok')}">${m.ok?icon('check','xs')+'Sovittu':'Odottaa vastausta'}</span></div>`},
+  /* Plan: an agreed meeting in Brot; followUp = optional action (e.g. "Kerro, miten meni") */
+  plan({kicker,title,meta,action,value,followUp}){return `<div class="bro-plan"><button type="button" class="bro-plan__main"${act(action,value)}><span class="t-footnote t-strong">${esc(kicker)}</span><b>${esc(title)}</b><span class="t-subhead">${esc(meta)}</span></button>${followUp?`<div class="bro-plan__foot">${followUp}</div>`:''}</div>`},
+  meetCard({m,them,followUp}){return `<div class="bro-meet"${them?' style="align-self:flex-start"':''}><span class="bro-meet__kicker">Tapaamisehdotus</span><b class="bro-meet__title">${esc(m.act)}</b><div class="t-subhead t-strong">${esc(m.day)} · ${esc(m.time)}${m.place?' · '+esc(m.place):''}</div><span class="${cx('bro-meet__status',m.ok&&'bro-meet__status--ok')}">${m.ok?icon('check','xs')+'Sovittu':'Odottaa vastausta'}</span>${followUp?`<div class="bro-meet__foot">${followUp}</div>`:''}</div>`},
   starters(list,action='st'){return `<div class="bro-starters" role="group" aria-label="Jutunaloittajat">${list.map(s=>`<button type="button"${act(action,s)}>${esc(s)}</button>`).join('')}</div>`},
   composer({action,placeholder,leading=''}){return `<div class="bro-composer">${leading}<label class="vh" for="mi">Viesti</label><textarea class="ui-field ui-field--pill" id="mi" rows="1" placeholder="${esc(placeholder)}"></textarea>${UI.iconButton({icon:'send',label:'Lähetä',variant:'filled',action})}</div>`},
 
@@ -336,20 +331,13 @@ const BRO={
   appIcon({variant='default',size='lg'}={}){
     return `<span class="${cx('bro-appicon',variant!=='default'&&'bro-appicon--'+variant,size!=='lg'&&'bro-appicon--'+size)}" role="img" aria-label="BRO-sovelluskuvake${variant!=='default'?' ('+variant+')':''}"><span aria-hidden="true">B<i>.</i></span></span>`;
   },
-  /* Geometric pattern: deterministic grid of flat shapes; surface = forest | lime | paper */
-  pattern({surface='forest',cols=6,rows=3,seed='bro',ratio}={}){
-    const cells=[];let h=seedOf(seed);
-    const pick=()=>{h=(h*1103515245+12345)>>>0;return h};
-    for(let i=0;i<cols*rows;i++){
-      const k=pick()%6,c=pick()%3===0?'var(--pat-b)':'var(--pat-a)',r=(pick()%4)*90;
-      const sh=[`<circle cx="50" cy="50" r="46" style="fill:${c}"/>`,`<path d="M0 100V0a100 100 0 01100 100z" style="fill:${c}" transform="rotate(${r} 50 50)"/>`,`<path d="M0 100L100 0v100z" style="fill:${c}" transform="rotate(${r} 50 50)"/>`,`<path d="M0 50a50 50 0 01100 0z" style="fill:${c}" transform="rotate(${r} 50 50)"/>`,`<rect x="0" y="35" width="100" height="30" style="fill:${c}" transform="rotate(${r} 50 50)"/>`,''][k];
-      cells.push(`<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">${sh}</svg>`);
-    }
-    return `<div class="bro-pattern bro-pattern--${surface}" style="--cols:${cols}${ratio?`;--ratio:${ratio}`:''}" role="img" aria-label="Broo-geometriakuvio">${cells.join('')}</div>`;
+  /* Colour field (replaces the old geometric pattern): surface = forest | lime | paper */
+  pattern({surface='forest',seed='bro',ratio}={}){
+    return `<div class="bro-pattern" style="${ratio?`--ratio:${ratio}`:''}" role="img" aria-label="Broo-värikenttä">${aurora(seed,[],surface==='forest'?'':surface)}</div>`;
   },
   /* Marketing frame: format = poster | portrait | square | story | landscape | billboard | store; surface = lime | forest | paper */
   frame({format='poster',surface='lime',kicker,hero,title,body,chips,cta,media='',pattern,shapesSeed,mark=true,label}={}){
-    const bg=pattern?`<div class="bro-frame__pattern">${BRO.pattern({surface,cols:6,rows:9,seed:pattern,ratio:'auto'}).replace('class="bro-pattern','class="bro-pattern bro-pattern--fill')}</div>`:shapesSeed?shapes(shapesSeed):'';
+    const sd=pattern||shapesSeed,bg=sd?aurora(sd,[],surface==='forest'?'calm':surface):'';
     return `<figure class="${cx('bro-frame','bro-frame--'+surface,format!=='poster'&&'bro-frame--'+format)}" aria-label="${esc(label||title||'Broo')}">${bg}<div class="bro-frame__inner">${kicker?`<span class="bro-frame__kicker">${esc(kicker)}</span>`:''}${hero?`<span class="bro-frame__hero">${hero}</span>`:''}${title?`<span class="bro-frame__title">${esc(title)}</span>`:''}${body?`<p class="bro-frame__body">${esc(body)}</p>`:''}${chips?`<div class="bro-frame__chips">${chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}${media}${mark||cta?`<div class="bro-frame__foot">${mark?BRO.wordmark({surface:surface==='lime'?'mono-dark':surface==='forest'?'forest':'mono-dark'}):''}${cta?`<span class="bro-frame__cta">${esc(cta)}</span>`:''}</div>`:''}</div></figure>`;
   },
   /* Device: renders real production components inside a store screenshot */

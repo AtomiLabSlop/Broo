@@ -25,7 +25,7 @@ The interface is roughly 70 % neutral surfaces, 20 % Deep Forest and supporting 
 - **Dark mode.** Dark mode is designed on its own terms. It uses forest-tinted near-black (#111713) instead of pure black, with surfaces getting lighter as they rise (#222D26 → #29362E → #304039). The lime stays the same in both appearances.
 - **Typography.** Archivo Black Expanded is the brand face, used only for the Broo. wordmark, onboarding, celebrations and the Plus hero. SF Pro (the system font) handles everything functional. Never use the brand face for body text, inputs or navigation.
 - **Visual language.**
-  - Profile and group cards: Deep Forest with flat, bold geometric shapes (`BRODS.shapes`) and a lime accent, high-contrast type and clearly visible white interest chips.
+  - Profile and group cards: Deep Forest colour fields (`BRO.aurora`) with a lime accent, high-contrast type and clearly visible white interest chips. No geometric decoration anywhere.
   - Match score: lime with Near Black.
   - Primary button: lime with a Near Black label. Secondary buttons: neutral.
   - Logo: a Near Black or Off-White wordmark; the dot uses `--logo-dot`.
@@ -146,12 +146,13 @@ Never use it for content cards, lists or primary surfaces. With `prefers-reduced
 | Interest Chip | `interestChip` (neutral, shared, selectable, cover) | Shared interests are highlighted and announced to screen readers |
 | Bro Request | `broRequest` | Accept and decline carry equal weight. The sender is not notified of a decline |
 | Group Card | `groupCard`, `members` | Shows what the group is looking for and its tool |
-| Profile Reveal | `profileReveal`, `nameplate`, `shapes` | The photo stays locked until a mutual match, then animates in. The locked cover (`.bro-reveal--locked`) is an Aurora Field (below), then one column: interests, a photo hint ("Profiilissa on kuva – näette toistenne kuvat, kun olette broja", or "Ei vielä kuvaa" when `person.ph===0`) and the name. It grows with text instead of overlapping; `--comp-cover-top` keeps clear of the score badge and overlay nav |
+| Profile Reveal | `profileReveal`, `nameplate` | The photo stays locked until a mutual match, then animates in. The locked cover (`.bro-reveal--locked`) is an Aurora Field (below), then one column: interests, a photo hint ("Profiilissa on kuva – näette toistenne kuvat, kun olette broja", or "Ei vielä kuvaa" when `person.ph===0`) and the name. It grows with text instead of overlapping; `--comp-cover-top` keeps clear of the score badge and overlay nav |
 | Verification | `verification` (`badge`, `inline`, `cta`) | Free for everyone |
 | Daily Bro Progress | `dailyProgress` | The daily set is finite, so there is no endless loop |
 | Conversation Preview | `conversationPreview`, `convoList` | Unread is shown as a dot plus a label |
 | Empty State | `emptyState` | Always offers a next step |
-| Chat parts | `bubble`, `sender`, `note`, `typing`, `meetCard`, `starters`, `composer` | Moving from message to meeting is one tap |
+| Plan | `plan({kicker,title,meta,action,value,followUp})` | An agreed meeting in Brot. `followUp` holds "Kerro, miten meni" until the survey is answered |
+| Chat parts | `bubble`, `sender`, `note`, `typing`, `meetCard` (`followUp` slot: "Miten meni?"), `starters`, `composer` | Moving from message to meeting is one tap |
 | Profile parts | `prompt`, `trait`, `idea`, `feature`, `tool` | – |
 | Theme Preview | `themePreview({appearance})` (`light`, `dark`, `system` = halves side by side) | A tiny static screen drawn with the real tokens in a forced appearance; used in the onboarding appearance step inside `UI.choice({media})`. Choosing applies the theme at once |
 | Onboarding conversation | `botSay()` in app.js (the app's own welcoming voice, not a named bot persona) + `.bro-bot`, `BRO.typing` | One bubble at a time, `--dur-bot-pause` apart, typing indicator between, `role=log`. Inputs stay usable while the bot talks. Bubbles already on screen get `.bro-bot__bubble--still` on re-render, so a chip tap does not replay them (asserted in the test). The rest of the profile (photo, bio, 5+ interests, verification) is a checklist in Minä, not extra onboarding steps |
@@ -166,14 +167,14 @@ Brand assets are components in `BRODS.BRO`, styled in `ds/components.css` (Layer
 | Wordmark | `BRO.wordmark({surface,size,tagline,monogram})` | Variants: lime (default on paper/ink), forest, mono-dark, mono-light. The dot is the only accent. Monogram "B." for small spaces |
 | App icon | `BRO.appIcon({variant,size})` | Default (lime), iOS dark (forest + lime), iOS tinted (system tint). Radius `--radius-app-icon` (22.37 %, Apple squircle approximation) |
 | Clear space & minimum size | `.bro-clearspace`, `--logo-clearspace`, `--logo-min-*` | Clear space = height of the dot (0.5 em of the wordmark). Minimums: 64 px / 18 mm wordmark, 120 px / 35 mm with tagline, 20 px / 6 mm monogram |
-| Aurora Field | `BRO.aurora({id,interests})`, `BRODS.auroraFields()` | Background of the locked profile card. Dark forest base, three blurred brand fields (lime, sage, pressed lime), a 3.5 % fine texture and a calm dark bottom zone for the name. Deterministic: FNV-1a seed from id + sorted interests → Mulberry32; never uses age, place or gender. Field centres stay in the top 62 % and at least 22 % of the diagonal apart. Same in light and dark appearance (a branded dark object). Per card only custom properties are inline; all styling is in `.bro-aurora`. Verified by `tools/test-aurora.py` |
-| Pattern | `BRO.pattern({surface,cols,rows,seed})` | Four primitives only: circle, square, triangle, bar. One lime accent per composition on forest |
+| Aurora Field | `BRO.aurora({id,interests})`, `BRODS.auroraFields()` | Background of the locked profile card. Dark forest base, three blurred brand fields (lime, sage, pressed lime), a 3.5 % fine texture and a calm dark bottom zone for the name. Deterministic: FNV-1a seed from id + sorted interests → Mulberry32; never uses age, place or gender. Field centres stay in the top 62 % and at least 22 % of the diagonal apart. Same in light and dark appearance (a branded dark object). Per card only custom properties are inline; all styling is in `.bro-aurora`. Modifiers: `flip` (calm top, group card titles), `calm` (dimmed, text everywhere: group hero, Plus hero, forest frames), `lime` and `paper` (marketing). Also behind portraits (`art()`, as SVG), group avatars and theme previews. `shapes(seed)` remains only as a short name for an Aurora Field. Verified by `tools/test-aurora.py` (people and groups) |
+| Pattern (colour field) | `BRO.pattern({surface,seed,ratio})` | An Aurora Field in a rounded box; surface forest, lime or paper. Replaces the old geometric pattern |
 | Frame | `BRO.frame({format,surface,kicker,hero,title,body,chips,cta,media,pattern})` | Marketing layouts. Formats: square 1:1, portrait 4:5, story 9:16, landscape 1.91:1, store 9:19.5, poster 3:4, billboard 3:1. Type and padding scale with the frame (`cqi`), so one definition serves every size |
 | Device | `BRO.device(html)` | Renders real production components inside a scaled phone for store screenshots. Always light appearance |
 | Photo brief | `BRO.photo({title,brief,treatment})` | A placeholder that states the shot, not a fake photo |
 
 Brand rules that the showcase documents in Finnish:
-- **Principles.** Friendship first, never dating. Fewer, better. Real places, not platforms. Everyone fits: no ethnicity or background cues, and gender is never shown; it only narrows search when a user chooses so. Warm, never loud.
+- **Principles.** Friendship first, never dating. Fewer, better. Real places, not platforms. Everyone fits: no ethnicity, background or gender cues; Broo has no gender at all and people use nicknames. Warm, never loud.
 - **Typography.** Archivo (expanded, 800–900) for brand moments only; SF Pro for everything functional. Headlines ≤ 5 words, sentence case, full stop allowed.
 - **Photography.** Groups doing something together, natural light, real Finnish places, mixed ages and backgrounds. No couples, sunsets, six-packs, stock high-fives or AI-generated people. Optional Deep Forest duotone for headline backgrounds.
 - **Illustration.** Flat portraits from `art()` plus the four geometric primitives. No 3D, no "AI sheen".
@@ -198,7 +199,9 @@ Brand rules that the showcase documents in Finnish:
 | Groups and group matches | Simulated | Sample groups, timed approval |
 | Verification | Simulated | No real selfie check |
 | Age limit (16+) and age bands | Simulated | Self-declared birthday; no identity check. 16–17 only meet 16–17 |
-| Age and gender search (mutual) | Simulated | Sample profiles carry `sx` and `hk`; scored in the browser |
+| Age search (mutual) | Simulated | Sample profiles carry `hk`; scored in the browser. No gender anywhere |
+| Nicknames (unique) | Simulated | Checked against nicknames known to the browser; the server must enforce uniqueness |
+| "Miten meni?" after a meeting | Simulated | Answers stay in this browser; nothing is sent |
 | Report and block | Partial | Block works locally; reports are not sent anywhere |
 | Broo Plus, Bro-bono, payments | Simulated | No App Store purchase, no billing |
 | Photo upload | Simulated | Resized and stored in this browser only |
@@ -217,11 +220,11 @@ Brand rules that the showcase documents in Finnish:
 - **Motion.** `prefers-reduced-motion` or `data-motion=reduce` sets all durations to about 0 and removes animations.
 - **Text scaling.** Type is in rem. Brand screens scroll instead of clipping at 200 %. When the app column is narrower than 18 root-em (≈ 320 px at 130 % text, any phone at 200 %), `Theme.checkTextSize()` sets `data-text-large` on `<html>`: choice grids go to one column, paired buttons and alert buttons stack, buttons wrap, decorative shapes in the group hero step aside, and headlines are capped with `--type-*-fit` tokens (`cqi`) so long Finnish words do not clip. Container queries can't do this: Chromium resolves `rem` in `@container` conditions against 16 px, not the user's text size.
 
-## Test report (15.12.2026, automated, real results)
+## Test report (30.12.2026, automated, real results)
 
 Commands: `python3 tools/test-app.py --axe node_modules/axe-core/axe.min.js` and `python3 tools/test-showcase.py --axe …` (Playwright Chromium, axe-core 4.14.1, rules tagged WCAG 2.0/2.1/2.2 A and AA).
 
-**App:** 56 states per run (onboarding is 10 steps: appearance, name, birthday, city, friend type, interests, personality, photo, settings, Brotokolla), (×3 viewports: 320×568, 390×844, 430×932) (onboarding 1–7 incl. birthday and the paced bot bubbles, under-16 block, 16–17 onboarding/Discover/Porukat/Me, legacy account age check, "Kenet haen" narrowed, Brotokolla from the meeting sheet, Discover, profile, match, chat, meeting sheet, connections, requests, groups, group chat, group match, create group, Me, edit, Brotokolla, Plus, Bro-bono, filters, report, alerts, "daily set seen").
+**App:** 60 states per run (onboarding is 10 steps: appearance, nickname, birthday, city, friend type, interests, personality, photo, settings, Brotokolla), (×3 viewports: 320×568, 390×844, 430×932) (onboarding 1–7 incl. birthday and the paced bot bubbles, under-16 block, 16–17 onboarding/Discover/Porukat/Me, legacy account age check, age search narrowed, nickname drawn/redrawn/taken, "Miten meni?" survey and its safety follow-up, Brotokolla from the meeting sheet, Discover, profile, match, chat, meeting sheet, connections, requests, groups, group chat, group match, create group, Me, edit, Brotokolla, Plus, Bro-bono, filters, report, alerts, "daily set seen").
 
 | Viewport | Appearance | Text | axe violations | Horizontal overflow | Text wider than its box | JS errors |
 | --- | --- | --- | --- | --- | --- | --- |

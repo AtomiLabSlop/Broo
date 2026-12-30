@@ -7,11 +7,11 @@ Broo is a Finnish, friendship-first social app. It is never a dating app. All us
 - **Palette.** Electric Lime #D1F34A (signature), Deep Forest #243E35, Warm Off-White #F5F5EF, Soft Sage #DCE3D7, Near Black #171B18, Pressed Lime #ADC927. Use them only through semantic tokens.
 - **Proportions.** Roughly 70 % neutral, 20 % forest and supporting surfaces, 10 % lime in the app.
 - **Lime rules.** Never put white text on lime. Never use small lime text or icons on light backgrounds; use `--color-link`.
-- **Components.** Primary actions are lime with Near Black text. Secondary actions are neutral. Profile and group cards are Deep Forest with flat geometric shapes (`BRODS.shapes`) and a lime accent. The match score is lime with Near Black.
+- **Components.** Primary actions are lime with Near Black text. Secondary actions are neutral. Profile and group cards are Deep Forest colour fields (`BRO.aurora`) with a lime accent. The match score is lime with Near Black.
 - **Typography.** The brand typeface (`--font-brand`) is only for the wordmark, onboarding, celebrations and the Plus hero. Everything functional uses SF Pro via `--font-system`.
 - **Dark mode.** Forest-tinted near-black, never pure black. Surfaces get lighter as they rise, and the lime stays the same.
 - **Palette and appearance.** These are separate properties (`data-brand`, `data-appearance`). The experimental palettes (Electric Social, Human Connection, Social Orange, Digital Lavender) exist only in `ds.html`; never expose them to end users.
-- **Off-limits.** Dating-app cues, romance, stereotypical masculinity, gaming aesthetics, generic AI illustration and decoration for its own sake. Gradients are allowed (brand colours only, nothing bright behind text); see the Aurora Field (`BRO.aurora`).
+- **Off-limits.** Dating-app cues, romance, stereotypical masculinity, gaming aesthetics, generic AI illustration and decoration for its own sake. Gradients are allowed (brand colours only, nothing bright behind text). All imagery uses colour fields (`BRO.aurora`, modifiers flip/calm/lime/paper); no geometric decoration anywhere.
 
 ## Brand assets
 
@@ -54,8 +54,10 @@ Read `DESIGN-SYSTEM.md` before any UI work. These rules are not optional.
     - The subscription is "Broo Plus", and its trial is "Bro-bono".
     - Age limit is 16. Under-16s cannot register (gate in onboarding; existing accounts without a birthday confirm it once). The birthday is never shown, only the age.
     - 16–17-year-olds only see and are seen by other 16–17-year-olds, in bros and in Porukat (`nu` groups). Adults' age range starts at 18. Never loosen this.
-    - "Kenet haen" (Minä): age range and genders the user wants to see, plus their own gender (optional, never shown). A match needs both people inside each other's search (`fits()` in app.js). Default is all ages in the band and all genders.
-    - No filters or ranking signals based on ethnicity, race, religion or similar traits. Matching is based on interests, activities, personality and distance, limited only by the mutual age and gender search above. Brand line: "Bro ei tunne sukupuolia, ihonvärejä eikä muita typeriä rajoja. Bro on vain hyvä tyyppi – sulle sopiva, ellei täydellinen."
+    - No gender anywhere (30.12.2026, Tomi): Broo never asks, stores, shows or searches by gender, and has no pronoun tags. "Kenet haen" (Minä) is an age range only. A match needs both people inside each other's age search (`fits()` in app.js).
+    - Nicknames, not names: everyone has a unique nickname (onboarding step 2 draws a random Finnish adjective + animal, e.g. "UteliasSaukko"; "Arvo uusi" draws again; own nickname allowed, 3–20 letters or digits). Two users can never share one (`nickErr()`; the real check belongs on the server).
+    - After an agreed meeting, ask "Miten meni?" (Brot → plan card, chat → meeting card). Answers are private; "Jokin tuntui oudolta" leads straight to report, block and Brotokolla.
+    - No filters or ranking signals based on ethnicity, race, religion or similar traits. Matching is based on interests, activities, personality and distance, limited only by the mutual age search above. Brand line: "Bro ei tunne sukupuolia, ihonvärejä eikä muita typeriä rajoja. Bro on vain hyvä tyyppi – sulle sopiva, ellei täydellinen."
 
 ## Before you finish any change
 

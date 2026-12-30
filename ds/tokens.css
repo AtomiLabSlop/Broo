@@ -76,7 +76,11 @@
    identical in light and dark appearance. Fields use Urban Lime only. */
 :root{
   --b-aurora-base:linear-gradient(145deg,#315548 0%,#243E35 56%,#1B332B 100%);
-  --b-aurora-a:#D1F34A; --b-aurora-b:#DCE3D7; --b-aurora-c:#ADC927;
+  --b-aurora-a:#D1F34A; --b-aurora-b:#DCE3D7; --b-aurora-c:#ADC927; --b-aurora-mid:#2A473C;
+  --b-aurora-calm:rgb(23 27 24 / .38); --b-aurora-dim:.55;
+  --b-aurora-lime-base:linear-gradient(145deg,#DDF76B 0%,#D1F34A 55%,#ADC927 100%);
+  --b-aurora-paper-base:linear-gradient(145deg,#FAFAF5 0%,#F5F5EF 55%,#DCE3D7 100%);
+  --b-aurora-on-lime-a:#F5F5EF; --b-aurora-on-lime-b:#ADC927; --b-aurora-on-lime-c:#DCE3D7;
   --b-aurora-shade:linear-gradient(to bottom,transparent 38%,rgb(23 27 24 / .28) 58%,rgb(23 27 24 / .88) 100%);
   --b-aurora-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --b-aurora-noise-opacity:.035;
@@ -282,6 +286,14 @@
   --profile-aurora-a:     var(--b-aurora-a);
   --profile-aurora-b:     var(--b-aurora-b);
   --profile-aurora-c:     var(--b-aurora-c);
+  --profile-aurora-mid:   var(--b-aurora-mid);
+  --profile-aurora-calm:  var(--b-aurora-calm);
+  --profile-aurora-dim:   var(--b-aurora-dim);
+  --profile-aurora-lime-base:  var(--b-aurora-lime-base);
+  --profile-aurora-paper-base: var(--b-aurora-paper-base);
+  --profile-aurora-on-lime-a:  var(--b-aurora-on-lime-a);
+  --profile-aurora-on-lime-b:  var(--b-aurora-on-lime-b);
+  --profile-aurora-on-lime-c:  var(--b-aurora-on-lime-c);
   --profile-aurora-shade: var(--b-aurora-shade);
   --profile-aurora-noise: var(--b-aurora-noise);
   --profile-aurora-noise-opacity: var(--b-aurora-noise-opacity);
